@@ -52,6 +52,7 @@
     'Карачи': { ru: 'Карачи', en: 'Karachi' },
     'Уммул Қуро': { ru: 'Умм аль-Кура', en: 'Umm al-Qura' },
     'Шаҳар': { ru: 'Город', en: 'City' },
+    'Тил': { ru: 'Язык', en: 'Language' },
     'Шаҳар номини ёзинг…': { ru: 'Введите название города…', en: 'Type a city name…' },
     'Жорий: ': { ru: 'Текущее: ', en: 'Current: ' },
     'ҲАҚИДА': { ru: 'ОПИСАНИЕ', en: 'ABOUT' },
@@ -280,76 +281,29 @@
     if (DICT[document.title]) document.title = t(document.title);
   }
 
-  // Тил танлаш — пастки навигация ичида. Навда фақат жорий тилнинг қисқа
-  // коди (Үз / Oʻz / Рус / Eng) кўринади; босилса нав устида кичик меню
-  // очилади. Илгари 4 та тугма сарлавҳа устига тушиб қоларди.
+  // Тил танлаш тугмалари — Вақтлар бўлимининг «Созламалар» панели ичида.
+  // Бошқа бўлимлар бу функцияни ишлатмайди; тил танлови сақланиб қолади.
   var LANGS = [
-    { id: 'uz', name: 'Үзбек', code: 'Үз' },
-    { id: 'uzl', name: 'Oʻzbek', code: 'Oʻz' },
-    { id: 'ru', name: 'Рус', code: 'Рус' },
-    { id: 'en', name: 'Eng', code: 'Eng' }
+    { id: 'uz', name: 'Үзбек' },
+    { id: 'uzl', name: 'Oʻzbek' },
+    { id: 'ru', name: 'Рус' },
+    { id: 'en', name: 'Eng' }
   ];
 
-  function navSwitcherHtml() {
+  function langButtonsHtml() {
     var l = lang();
-    var code = 'Үз';
-    var h = '<button class="app-nav-btn nav-lang" id="nav-lang" type="button"'
-      + ' aria-haspopup="true" aria-expanded="false" aria-label="Til / Язык / Language">'
-      + '<span class="nav-lang-code">' + code + '</span></button>';
-    h += '<div class="lang-menu" id="lang-menu" role="group" aria-label="Til / Язык / Language" hidden>';
+    var h = '';
     for (var i = 0; i < LANGS.length; i++) {
-      if (LANGS[i].id === l) code = LANGS[i].code;
-      h += '<button class="lang-menu-btn' + (l === LANGS[i].id ? ' active' : '') + '" type="button"'
+      h += '<button class="opt-btn' + (l === LANGS[i].id ? ' active' : '') + '" type="button"'
         + ' onclick="MuhimI18N.setLang(\'' + LANGS[i].id + '\')">' + LANGS[i].name + '</button>';
     }
-    h += '</div>';
     return h;
   }
 
-  function initNavSwitcher() {
-    var nav = document.querySelector('.app-nav');
-    if (!nav || document.getElementById('nav-lang')) return;
-    nav.insertAdjacentHTML('beforeend', navSwitcherHtml());
-
-    var btn = document.getElementById('nav-lang');
-    var menu = document.getElementById('lang-menu');
-    if (!btn || !menu) return;
-
-    function close() {
-      menu.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-    }
-    function toggle() {
-      var open = menu.hidden;
-      menu.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      toggle();
-    });
-    document.addEventListener('click', function (e) {
-      if (menu.hidden) return;
-      if (menu.contains(e.target) || btn.contains(e.target)) return;
-      close();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
-  }
-
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () {
-        applyStatic();
-        initNavSwitcher();
-      });
-    } else {
-      applyStatic();
-      initNavSwitcher();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyStatic);
+    else applyStatic();
   }
 
-  window.MuhimI18N = { lang: lang, setLang: setLang, t: t, arr: arr, tc: tc, translit: translit, applyStatic: applyStatic, navSwitcherHtml: navSwitcherHtml };
+  window.MuhimI18N = { lang: lang, setLang: setLang, t: t, arr: arr, tc: tc, translit: translit, applyStatic: applyStatic, langButtonsHtml: langButtonsHtml };
 })();

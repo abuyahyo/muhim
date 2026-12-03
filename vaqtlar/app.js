@@ -41,6 +41,15 @@
   function saveSettings(s) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
   }
+  // Созламалар панелининг очиқлик ҳолати — тил алмаштириш саҳифани
+  // қайта юклаганида панель ёпилиб қолмаслиги учун.
+  const SETTINGS_OPEN_KEY = 'vaqtlar.settings.open';
+  function settingsPanelWasOpen() {
+    try { return sessionStorage.getItem(SETTINGS_OPEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function saveSettingsOpen(open) {
+    try { sessionStorage.setItem(SETTINGS_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+  }
   function defaults() {
     return { madhab: 'Hanafi', method: 'Auto', location: null };
   }
@@ -90,8 +99,9 @@
   // === БОШ САҲИФА ===
   function renderHome() {
     // Созламалар панели очиқ бўлса, қайта чизишдан кейин ҳам очиқ қолсин.
+    // Тил алмаштирилганда саҳифа тўлиқ қайта юкланади — ҳолат sessionStorage'да.
     const prevDetails = document.querySelector('.settings-details');
-    const settingsOpen = prevDetails ? prevDetails.open : false;
+    const settingsOpen = prevDetails ? prevDetails.open : settingsPanelWasOpen();
 
     const loc = settings.location || DEFAULT_LOC;
     const now = new Date();
@@ -250,12 +260,26 @@
     html += '<div class="setting-hint">' + tr('Жорий: ') + escapeHtml(loc.name) + '</div>';
     html += '</div>';
 
+    // Тил — энг охирида, чунки у бутун саҳифани қайта юклайди.
+    html += '<div class="setting-row">';
+    html += '<label class="setting-label">' + tr('Тил') + '</label>';
+    html += '<div class="setting-options">';
+    html += window.MuhimI18N.langButtonsHtml();
+    html += '</div></div>';
+
     html += '</div></details>';
     html += '</section>';
 
     html += '</div>';
 
     document.getElementById('view-home').innerHTML = html;
+
+    // Созламалар очиқ/ёпиқ ҳолатини эслаб қол — тил танланганда саҳифа
+    // қайта юкланади ва панель яна очиқ туриши керак.
+    const details = document.querySelector('.settings-details');
+    if (details) {
+      details.addEventListener('toggle', function () { saveSettingsOpen(details.open); });
+    }
 
     // Countdown'ни ҳар секунда янгилаймиз.
     startCountdown(cn.nextTime);
