@@ -13,6 +13,7 @@
     'Кунлар': { ru: 'Дни', en: 'Days' },
     'Жойлар': { ru: 'Места', en: 'Places' },
     'Тақвим': { ru: 'Календарь', en: 'Calendar' },
+    'Hayvonlar': { ru: 'Животные', en: 'Animals' },
     'Муҳим Вақтлар': { ru: 'Muhim — Времена', en: 'Muhim — Times' },
     'Муҳим Кунлар': { ru: 'Muhim — Дни', en: 'Muhim — Days' },
     'Муҳим Жойлар': { ru: 'Muhim — Места', en: 'Muhim — Places' },
@@ -280,22 +281,76 @@
     if (DICT[document.title]) document.title = t(document.title);
   }
 
-  // Тил танлаш тугмалари — саҳифа сарлавҳасига қўйилади.
-  function switcherHtml() {
+  // Тил танлаш — пастки навигация ичида. Навда фақат жорий тилнинг қисқа
+  // коди (Үз / Oʻz / Рус / Eng) кўринади; босилса нав устида кичик меню
+  // очилади. Илгари 4 та тугма сарлавҳа устига тушиб қоларди.
+  var LANGS = [
+    { id: 'uz', name: 'Үзбек', code: 'Үз' },
+    { id: 'uzl', name: 'Oʻzbek', code: 'Oʻz' },
+    { id: 'ru', name: 'Рус', code: 'Рус' },
+    { id: 'en', name: 'Eng', code: 'Eng' }
+  ];
+
+  function navSwitcherHtml() {
     var l = lang();
-    var opts = [['uz', 'Үзбек'], ['uzl', 'Oʻzbek'], ['ru', 'Рус'], ['en', 'Eng']];
-    var h = '<div class="lang-switch" role="group" aria-label="Til / Язык / Language">';
-    for (var i = 0; i < opts.length; i++) {
-      h += '<button class="lang-switch-btn' + (l === opts[i][0] ? ' active' : '')
-        + '" onclick="MuhimI18N.setLang(\'' + opts[i][0] + '\')">' + opts[i][1] + '</button>';
+    var code = 'Үз';
+    var h = '<button class="app-nav-btn nav-lang" id="nav-lang" type="button"'
+      + ' aria-haspopup="true" aria-expanded="false" aria-label="Til / Язык / Language">'
+      + '<span class="nav-lang-code">' + code + '</span></button>';
+    h += '<div class="lang-menu" id="lang-menu" role="group" aria-label="Til / Язык / Language" hidden>';
+    for (var i = 0; i < LANGS.length; i++) {
+      if (LANGS[i].id === l) code = LANGS[i].code;
+      h += '<button class="lang-menu-btn' + (l === LANGS[i].id ? ' active' : '') + '" type="button"'
+        + ' onclick="MuhimI18N.setLang(\'' + LANGS[i].id + '\')">' + LANGS[i].name + '</button>';
     }
-    return h + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function initNavSwitcher() {
+    var nav = document.querySelector('.app-nav');
+    if (!nav || document.getElementById('nav-lang')) return;
+    nav.insertAdjacentHTML('beforeend', navSwitcherHtml());
+
+    var btn = document.getElementById('nav-lang');
+    var menu = document.getElementById('lang-menu');
+    if (!btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function toggle() {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.hidden) return;
+      if (menu.contains(e.target) || btn.contains(e.target)) return;
+      close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
   }
 
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyStatic);
-    else applyStatic();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        applyStatic();
+        initNavSwitcher();
+      });
+    } else {
+      applyStatic();
+      initNavSwitcher();
+    }
   }
 
-  window.MuhimI18N = { lang: lang, setLang: setLang, t: t, arr: arr, tc: tc, translit: translit, applyStatic: applyStatic, switcherHtml: switcherHtml };
+  window.MuhimI18N = { lang: lang, setLang: setLang, t: t, arr: arr, tc: tc, translit: translit, applyStatic: applyStatic, navSwitcherHtml: navSwitcherHtml };
 })();

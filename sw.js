@@ -10,7 +10,7 @@
 // `VERSION`ни ҳар жиддий ўзгаришда инкремент қилинг — буни ўзгартирилса
 // SW қайта ўрнатилади ва эски кеш тозаланади. Активация янги версия
 // тайёрланганда `SKIP_WAITING` хабари orqали тезлаштирилади (banner).
-const VERSION = 'v305';
+const VERSION = 'v307';
 const STATIC_CACHE = `static-${VERSION}`;
 const PRECACHE = [
   './',
@@ -41,6 +41,10 @@ const PRECACHE = [
   './joylar/app.js',
   './joylar/data.js',
   './joylar/styles.css',
+  './hayvonlar/',
+  './hayvonlar/index.html',
+  './hayvonlar/app.js',
+  './hayvonlar/styles.css',
   './manifest.json',
   './icon.svg',
   './favicon-32.png',

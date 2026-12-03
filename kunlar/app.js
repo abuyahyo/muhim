@@ -203,7 +203,6 @@
 
     html += '<header class="page-head">';
     html += '<div class="page-eyebrow">Муҳим</div>';
-    html += window.MuhimI18N.switcherHtml();
     html += '<h1 class="page-title">' + tr('Кунлар') + '</h1>';
     html += '</header>';
 
