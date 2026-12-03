@@ -13,7 +13,6 @@
     'Кунлар': { ru: 'Дни', en: 'Days' },
     'Жойлар': { ru: 'Места', en: 'Places' },
     'Тақвим': { ru: 'Календарь', en: 'Calendar' },
-    'Hayvonlar': { ru: 'Животные', en: 'Animals' },
     'Муҳим Вақтлар': { ru: 'Muhim — Времена', en: 'Muhim — Times' },
     'Муҳим Кунлар': { ru: 'Muhim — Дни', en: 'Muhim — Days' },
     'Муҳим Жойлар': { ru: 'Muhim — Места', en: 'Muhim — Places' },
