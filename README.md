@@ -1,73 +1,28 @@
-
 <div align="center">
 
 <img src="icons/icon-192.png" width="96" height="96" alt="Муҳим">
 
-# Муҳим — Муҳим сўзлар
+# Муҳим — Диний савол-жавоблар
 
-**Ҳаётдаги энг муҳим саволлар ва жавоблар битта жойда**
+**Кундалик ҳаётда учрайдиган диний масалалар бўйича савол-жавоблар ва фойдали маълумотлар тўплами**
 
 [**📖 Очиш → abuyahyo.github.io/muhim**](https://abuyahyo.github.io/muhim/)
 
 </div>
 
----
+## Мавзулар ва бўлимлар
 
-## ✨ Имкониятлар
+- Кундалик ибодат ва муомалаларга оид асосий савол-жавоблар.
+- `joylar/` — мавзулар ёки манбалар бўйича ажратилган қўшимча бўлим/материаллар.
 
-### ❓ Муҳим саволлар
-- Динга оид муҳим савол-жавоблар
-- Асосли манбаларга таянган
-
-### 📚 Бўлимлар
-- `joylar/` — жойларга оид масалалар
-- Қўшимча бўлимлар — атроф-муҳитда тоза ёшаш
-
----
-
-## 🚀 Ишга тушириш
+## Ишга тушириш
 
 ```bash
 git clone https://github.com/abuyahyo/muhim.git
 cd muhim
-# index.html браузерда очиш етади
+# index.html файлини браузерда очинг ёки локал сервердан фойдаланинг
 ```
 
----
+## Манбалар
 
-## 🗂 Лойиҳа тузилиши
-
-| Файл | Вазифаси |
-|------|----------|
-| `index.html` | Бутун илова |
-| `joylar/` | Модул бўлимлари |
-| `icons/` | Иконкалар |
-
----
-
-## 🤝 Ҳисса қўшиш
-
-Хатолик топсангиз — [Issue](https://github.com/abuyahyo/muhim/issues) очанг.
-
----
-
-## 🇬🇧 English
-
-<div align="center">
-
-# Muhim — Essential Q&A
-
-A collection of essential religious questions and answers, grounded in classical sources, organized into topical sections.
-
-</div>
-
-### Features
-- Curated essential Q&A with references to classical sources
-- Topical sections (`.html` and `-/` modules)
-
-### Usage
-```bash
-git clone https://github.com/abuyahyo/muhim.git
-cd muhim
-# open index.html in a browser
-```
+Жавоблар ишончли диний манбалар ва китобларга таянган ҳолда тузилади. Матнда хатолик ёки имловий камчилик топсангиз, Issues бўлими орқали хабар беринг.
